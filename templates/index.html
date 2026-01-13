@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Buku</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <i class="fas fa-book-reader"></i>
+        <h1 class="title">📚 Daftar Buku</h1>
+        <p class="subtitle"><i class="fas fa-feather-alt"></i> Kelola koleksi buku Anda</p>
+    </header>
+    
+    <div class="actions">
+        <a href="{{ url_for('add') }}" class="btn-add">
+            <i class="fas fa-plus"></i> + Tambah Buku
+        </a>
+    </div>
+    
+    <br>
+    
+    <div class="card-list">
+        {% for b in books %}
+        <div class="card">
+            <div class="card-icon">
+                <i class="fas fa-book-open"></i>
+            </div>
+            <div class="card-content">
+                <h3><i class="fas fa-heading"></i> {{ b.judul }}</h3> <!-- Perbaikan: b_judd1 -> b.judul -->
+                <p><i class="fas fa-user-pen"></i> {{ b.penulis }}</p> <!-- Perbaikan: b_penulis -> b.penulis -->
+            </div>
+            <div class="card-actions">
+                <a href="{{ url_for('edit', id=b.id) }}"> <!-- Perbaikan: ideb.id -> b.id -->
+                    <button class="btn-edit">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                </a>
+                <a href="{{ url_for('delete', id=b.id) }}"> <!-- Perbaikan: ideb.id -> b.id -->
+                    <button class="btn-delete">
+                        <i class="fas fa-trash"></i> Hapus
+                    </button>
+                </a>
+            </div>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-book-medical"></i>
+            <p class="empty">Belum ada buku 😊</p> <!-- Perbaikan: @ -> 😊 -->
+            <a href="{{ url_for('add') }}" class="btn-add-empty">
+                <i class="fas fa-plus-circle"></i> Tambah Buku Pertama
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+    // Konfirmasi sebelum menghapus
+    document.addEventListener('DOMContentLoaded', function() {
+        const deleteButtons = document.querySelectorAll('.btn-delete');
+        deleteButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (!confirm('Yakin ingin menghapus buku ini?')) {
+                    e.preventDefault();
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>

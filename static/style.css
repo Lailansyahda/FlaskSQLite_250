@@ -1,0 +1,342 @@
+/* Warna Pink-Coklat */
+:root {
+    --pink-light: #ffd6e7;
+    --pink-medium: #ffb6c1;
+    --pink-dark: #ff8fab;
+    --brown-light: #e6c4a1;
+    --brown-medium: #d4a574;
+    --brown-dark: #8b4513;
+    --brown-darker: #5a3921;
+    --white: #fffaf0;
+    --shadow: rgba(139, 69, 19, 0.1);
+}
+
+/* Base Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--pink-light) 0%, var(--brown-light) 100%);
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    color: var(--brown-darker);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--pink-medium), var(--brown-medium));
+    border-radius: 15px;
+    box-shadow: 0 8px 20px var(--shadow);
+    color: white;
+}
+
+.header i {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.title {
+    margin: 10px 0;
+    font-size: 2.2rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.subtitle i {
+    font-size: 1rem;
+    display: inline;
+    margin-right: 5px;
+}
+
+/* Actions */
+.actions {
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+.btn-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--pink-dark), var(--brown-dark));
+    color: white;
+    padding: 12px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.btn-add:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px var(--shadow);
+}
+
+/* Card List */
+.card-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px var(--shadow);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--pink-medium);
+    box-shadow: 0 12px 25px rgba(255, 143, 171, 0.2);
+}
+
+.card-icon {
+    font-size: 2rem;
+    color: var(--brown-dark);
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.card-content h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.3rem;
+    color: var(--brown-darker);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-content h3 i {
+    color: var(--pink-dark);
+}
+
+.card-content p {
+    margin: 0 0 20px 0;
+    color: var(--brown-medium);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.btn-edit, .btn-delete {
+    flex: 1;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.btn-edit {
+    background: linear-gradient(135deg, var(--brown-light), var(--brown-medium));
+    color: var(--brown-darker);
+}
+
+.btn-edit:hover {
+    background: linear-gradient(135deg, var(--brown-medium), var(--brown-dark));
+    color: white;
+}
+
+.btn-delete {
+    background: linear-gradient(135deg, var(--pink-light), var(--pink-medium));
+    color: var(--brown-darker);
+}
+
+.btn-delete:hover {
+    background: linear-gradient(135deg, var(--pink-medium), var(--pink-dark));
+    color: white;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 50px 20px;
+    grid-column: 1 / -1;
+}
+
+.empty-state i {
+    font-size: 3rem;
+    color: var(--brown-medium);
+    margin-bottom: 15px;
+}
+
+.empty {
+    text-align: center;
+    color: var(--brown-medium);
+    margin: 20px 0;
+    font-size: 1.2rem;
+}
+
+.btn-add-empty {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--pink-medium), var(--brown-dark));
+    color: white;
+    padding: 12px 30px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 20px;
+    transition: all 0.3s;
+}
+
+.btn-add-empty:hover {
+    transform: scale(1.05);
+}
+
+/* Form */
+.form {
+    display: flex;
+    flex-direction: column;
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px var(--shadow);
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--brown-darker);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-with-icon i {
+    position: absolute;
+    left: 15px;
+    color: var(--brown-medium);
+}
+
+.form input {
+    width: 100%;
+    padding: 15px 15px 15px 45px;
+    border: 2px solid var(--brown-light);
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s;
+    background: var(--white);
+}
+
+.form input:focus {
+    outline: none;
+    border-color: var(--pink-dark);
+    box-shadow: 0 0 0 3px rgba(255, 143, 171, 0.2);
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn-submit {
+    flex: 2;
+    background: linear-gradient(135deg, var(--pink-dark), var(--brown-dark));
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s;
+}
+
+.btn-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px var(--shadow);
+}
+
+.btn-cancel {
+    flex: 1;
+    background: linear-gradient(135deg, var(--brown-light), var(--brown-medium));
+    color: var(--brown-darker);
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.btn-cancel:hover {
+    background: linear-gradient(135deg, var(--brown-medium), var(--brown-dark));
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .card-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .card-actions {
+        flex-direction: column;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .btn-submit, .btn-cancel {
+        width: 100%;
+    }
+}
